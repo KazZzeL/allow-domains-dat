@@ -162,7 +162,7 @@ jobs:
         run: echo "TAG_NAME=$(date +'%Y-%m-%d_%H-%M-%S')" >> $GITHUB_ENV
 
       - name: Release and upload assets
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: "${{ env.TAG_NAME }}"
           name: "${{ env.TAG_NAME }}"
@@ -182,7 +182,7 @@ jobs:
 
       - name: Trigger Happ routing rebuild
         if: inputs.trigger != 'false'
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4.0.2
         with:
           token: ${{ secrets.HAPP_ROUTING_TOKEN }}
           repository: KazZzeL/allow-domains-happ-routing
